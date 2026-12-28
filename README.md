@@ -16,7 +16,7 @@ Quanto de dano dá? Todo dia, três cálculos de dano de Pokémon Champions para
 
 O jogo inteiro está no `index.html`, sem instalação e sem servidor. O progresso fica salvo no navegador de quem joga.
 
-Os desenhos dos Pokémon vão na pasta `desenhos/`. Sem desenho, o jogo mostra um emblema próprio, com as cores dos tipos e três letras do nome.
+Os desenhos dos Pokémon vão na pasta `desenhos/`. Sem desenho, o jogo mostra o ícone do tipo.
 
 ## Aviso
 

@@ -26,8 +26,6 @@ header button{padding:0 12px;font-size:15px}#bc,#bh{display:grid;place-content:c
 .arena.tall{height:322px}.arena.full{height:312px}.arena.tall.full{height:360px}.arena.x2{height:356px}.arena.x2.full{height:388px}.p strong.it{color:#b8f5d0}.ic{position:absolute;display:flex}.ic.ia{right:16px;top:14px}.ic.id{left:16px;bottom:14px}
 .ic{width:88px;height:88px;border-radius:22px;background:#fff;box-shadow:0 4px 0 #0003}.ic>svg{position:absolute;width:58px;height:58px;left:15px;top:15px}.ic>svg:nth-of-type(2){width:38px;height:38px;padding:7px;left:auto;top:auto;right:-7px;bottom:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 0 #0003}.ic>svg:first-of-type:not(:last-of-type){width:52px;height:52px;left:13px;top:13px}
 .ic.ia>svg:nth-of-type(2){right:auto;left:-9px}.ic img{width:100%;height:100%;object-fit:contain;border-radius:22px}.ic.ok>svg,.ic.ok>svg:first-of-type:not(:last-of-type){width:32px;height:32px;padding:6px;left:auto;top:auto;right:-6px;bottom:-7px;border-radius:50%;background:#fff;box-shadow:0 2px 0 #0003}.ic.ok>svg:nth-of-type(2){right:22px}.ic.ia.ok>svg,.ic.ia.ok>svg:first-of-type:not(:last-of-type){right:auto;left:-6px}.ic.ia.ok>svg:nth-of-type(2){left:22px}
-.emb{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 0 #0003)}.emb svg{display:block;width:100%;height:100%;overflow:visible}
-.ic.em{background:none;box-shadow:none}.ic.em>svg{display:none}
 .tp{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px 0 5px;border-radius:10px;border:1.5px solid #fff;color:#fff;font-style:normal;font-size:12.5px;font-weight:700;line-height:1;vertical-align:middle;white-space:nowrap}.tp+.tp{margin-left:4px}.tp svg{width:12px;height:12px;flex:none}.mv .tp{border:0;height:17px;margin-right:2px;vertical-align:-2px;padding:0 6px 0 4px}@media(max-height:760px){.p .tp{height:18px;font-size:12px}}
 .arena .w{position:relative;height:100%}
 .p{position:absolute;left:16px;right:16px}.p.df{bottom:12px;text-align:right}.p.at{top:12px}
@@ -52,7 +50,7 @@ header button{padding:0 12px;font-size:15px}#bc,#bh{display:grid;place-content:c
 #lg{position:absolute;right:16px;top:-50px;display:flex;gap:4px}#lg button{min-height:34px;min-width:40px;padding:0 6px;font-size:14px;border-radius:9px;background:#0003;color:#fff}#lg [aria-pressed=true]{background:#fff;color:#21172b}
 .post p{font-size:19px;font-weight:700;line-height:1.25;margin:24px auto 18px;max-width:20em}
 .vs{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:18px}
-.vs span{display:flex}.vs span>svg{width:58px;height:58px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0003}.vs span>svg+svg{margin-left:-10px}.vs b{font:inherit}.vs .ok{position:relative;width:112px;height:112px}.vs .ok img{width:100%;height:100%;object-fit:contain}.vs .ok>svg{position:absolute;width:34px;height:34px;padding:6px;margin:0;right:-4px;bottom:-4px}.vs .ok>svg:nth-of-type(2){right:24px}.vs b{white-space:nowrap}.vs .em{width:84px;height:84px}.vs .em>svg{width:30px;height:30px;padding:5px;right:-8px;bottom:-6px}.vs .em>svg:nth-of-type(2){right:17px}
+.vs span{display:flex}.vs span>svg{width:58px;height:58px;padding:11px;border-radius:50%;background:#fff;box-shadow:0 4px 0 #0003}.vs span>svg+svg{margin-left:-10px}.vs b{font:inherit}.vs .ok{position:relative;width:112px;height:112px}.vs .ok img{width:100%;height:100%;object-fit:contain}.vs .ok>svg{position:absolute;width:34px;height:34px;padding:6px;margin:0;right:-4px;bottom:-4px}.vs .ok>svg:nth-of-type(2){right:24px}.vs b{white-space:nowrap}
 .menu{display:grid;gap:10px;padding-top:18px;width:100%}
 .menu button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:16px;min-height:66px;line-height:1.2}
 .menu button span{flex:1;font-size:15px;font-weight:500}.menu b{display:block;font-size:20px;font-weight:800}
@@ -1417,17 +1415,6 @@ const icons=p=>DEX[p][0].split(' ').map(t=>{const[d,l]=IC[t],c=T[t][1];return`<s
 
 // etiqueta de tipo: cor, símbolo e nome no idioma da tela
 const etq=t=>{const[d,l]=IC[t];return`<i class="tp" style="background:${T[t][1]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill-rule="evenodd" ${l?'fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"':'fill="#fff"'}/></svg>${$x(T[t][0])}</i>`};
-// ---------- EMBLEMAS: um escudo por Pokémon, com as cores dos tipos e três letras do nome. Tudo desenhado aqui, sem imagem de fora ----------
-const especie=p=>p.replace(/^Mega /,'').replace(/ [XYZ]$/,'').replace(/-(Alola|Galar|Hisui|Paldea.*)$/,''),SIGLA={};
-{const usadas=new Set;for(const n of new Set(Object.keys(DEX).map(especie))){const l=n.toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');let c=l.slice(0,3);
-  for(let i=1;usadas.has(c)&&i<l.length;i++)for(let j=i+1;usadas.has(c)&&j<l.length;j++)c=l[0]+l[i]+l[j];usadas.add(c);SIGLA[n]=c}} // sigla que não se repete
-const FORMA=['M50 4L92 17V50C92 74 74 89 50 97 26 89 8 74 8 50V17Z','M8 9H92V56C92 78 72 88 50 97 28 88 8 78 8 56Z','M50 4L90 27V73L50 96 10 73V27Z','M50 5A45 45 0 1 1 49.9 5Z','M31 6H69L94 31V69L69 94H31L6 69V31Z','M50 3L97 50 50 97 3 50Z'.replace('3L97 50 50 97 3 50','4L88 16 95 52 72 90H28L5 52 12 16')],
-  FAIXA=['M50 0H100V100H50Z','M100 0V100H0Z','M0 58H100V100H0Z','M0 100L50 46 100 100Z','M50 0H100V50H50ZM0 50H50V100H0Z','M0 0H24V100H0ZM76 0H100V100H76Z','M0 26L100 74V100H0Z'];
-let NE=0;function emblema(p){
-  let h=7;for(const c of p)h=Math.imul(h^c.charCodeAt(),16777619)>>>0;h^=h>>>15;
-  const t=DEX[p][0].split(' '),a=T[t[0]][1],f=FORMA[(h>>>0)%FORMA.length],b=t[1]?T[t[1]][1]:`color-mix(in srgb,${a} 62%,#000)`,id='e'+ ++NE,m=/^Mega /.test(p);
-  return`<div class="emb"><svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${id}"><path d="${f}"/></clipPath><g clip-path="url(#${id})"><path fill="${a}" d="M0 0H100V100H0Z"/><path style="fill:${b}" d="${FAIXA[(h>>>8)%FAIXA.length]}"/></g><path d="${f}" fill="none" stroke="${m?'#ffd24a':'#fff'}" stroke-width="${m?7:5}" stroke-linejoin="round"/>${m?'<path d="M50 9l3.200 6.600 7.200 1-5.200 5 1.300 7.200L50 25.300l-6.500 3.500 1.300-7.200-5.200-5 7.200-1z" fill="#ffd24a"/>':''}<text x="50" y="${m?64:61}" text-anchor="middle" font-size="33" font-weight="800" fill="#fff" stroke="#0007" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="inherit">${SIGLA[especie(p)]}</text></svg></div>`}
-
 // ---------- JOGO ----------
 const $=i=>document.getElementById(i),$$=q=>document.querySelector(q),KEY='danometro:v1',MAX=4;
 const db={v:4,r:1,p:0,w:0,s:0,b:0,last:0,a:{}}; // a = palpites por "dia.nível"; last = último dia com acerto
@@ -1488,11 +1475,11 @@ function settle(){ // só o dia de hoje conta; um acerto em qualquer nível segu
   const t=today();if(!over()||S.day!=t&&!(S.live&&S.day==t-1))return;db.p++;navigator.storage?.persist?.().catch(()=>{}); // quem começou antes da meia-noite pode terminar depois
  
   if(won()){db.w++;if(db.last<S.day){db.s=db.last==S.day-1?db.s+1:1;db.last=S.day;db.b=Math.max(db.b,db.s)}}}
-// desenhos: cada Pokémon procura desenhos/nome.png (ex.: desenhos/mega-charizard-x.png). Sem arquivo, fica o emblema
+// desenhos: cada Pokémon procura desenhos/nome.png (ex.: desenhos/mega-charizard-x.png). Sem arquivo, fica o ícone do tipo
 const SEM=new Set;function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 function arte(el,p){
-  const s=slug(p);if(el.dataset.p==s)return;el.dataset.p=s;el.classList.add('ok','em');el.innerHTML=emblema(p)+icons(p);if(SEM.has(s))return;
-  const i=new Image;i.alt='';i.onload=()=>{if(el.dataset.p==s&&!el.querySelector('img')){el.querySelector('.emb')?.remove();el.prepend(i);el.classList.remove('em')}};i.onerror=()=>SEM.add(s);i.src=`desenhos/${s}.png`}
+  const s=slug(p);if(el.dataset.p==s)return;el.dataset.p=s;el.classList.remove('ok');el.innerHTML=icons(p);if(SEM.has(s))return;
+  const i=new Image;i.alt='';i.onload=()=>{if(el.dataset.p==s&&!el.querySelector('img')){el.prepend(i);el.classList.add('ok')}};i.onerror=()=>SEM.add(s);i.src=`desenhos/${s}.png`}
 function draw(){
   const dec=v=>LANG=='en'?v.replace(/(\d),(\d)/g,'$1.$2'):v,s1=S1(),s2=C.dp?'Def':'SpD',FP=Z.m=='Foul Play',ty=p=>DEX[p][0].split(' ').map(etq).join('');
   const lg=n=>n.length>18?'xl xxl':n.length>13?'xl':n.length>9?'lg':'',ab=(h,i)=>(h?`<strong>${h}</strong>`:'')+(i?`<strong class="it">${i}</strong>`:'');
