@@ -1479,7 +1479,7 @@ function settle(){ // só o dia de hoje conta; um acerto em qualquer nível segu
 const SEM=new Set;function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 function arte(el,p){
   const s=slug(p);if(el.dataset.p==s)return;el.dataset.p=s;el.classList.remove('ok');el.innerHTML=icons(p);if(SEM.has(s))return;
-  const i=new Image;i.alt='';i.onload=()=>{if(el.dataset.p==s&&!el.querySelector('img')){el.prepend(i);el.classList.add('ok')}};i.onerror=()=>SEM.add(s);i.src=`desenhos/${s}.png`}
+  const i=new Image;i.alt='';i.onload=()=>{if(el.dataset.p==s&&!el.querySelector('img')){el.prepend(i);el.classList.add('ok')}};let x='png';i.onerror=()=>{if(x=='png')i.src=`desenhos/${s}.${x='PNG'}`;else SEM.add(s)};i.src=`desenhos/${s}.png`} // o iPhone às vezes salva como .PNG
 function draw(){
   const dec=v=>LANG=='en'?v.replace(/(\d),(\d)/g,'$1.$2'):v,s1=S1(),s2=C.dp?'Def':'SpD',FP=Z.m=='Foul Play',ty=p=>DEX[p][0].split(' ').map(etq).join('');
   const lg=n=>n.length>18?'xl xxl':n.length>13?'xl':n.length>9?'lg':'',ab=(h,i)=>(h?`<strong>${h}</strong>`:'')+(i?`<strong class="it">${i}</strong>`:'');
