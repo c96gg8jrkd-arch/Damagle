@@ -1,12 +1,12 @@
 # Damagle
 
-Quanto de dano dá? Todo dia, três cálculos de dano de Pokémon Champions para adivinhar em 4 tentativas.
+Quanto de dano dá? Todo dia, quatro cálculos de dano de Pokémon Champions para adivinhar.
 
-*A daily Pokémon Champions damage calc game. Guess the % of HP in 4 tries. Available in Portuguese, Spanish and English.*
+*A daily Pokémon Champions damage calc game. Guess the % of HP. Available in Portuguese, Spanish and English.*
 
 ## Modos
 
-- **Diário:** fácil, médio e difícil, os mesmos para todo mundo
+- **Diário:** fácil, médio, difícil e mestre, os mesmos para todo mundo
 - **Dias anteriores:** calendário com os dias que já passaram
 - **Aleatório:** cálculos sem fim
 - **Dá KO ou não?:** responde rápido e segura a sequência
